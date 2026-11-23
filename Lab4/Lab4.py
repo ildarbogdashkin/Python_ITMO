@@ -14,7 +14,6 @@ def dynamic_programming(inventory_size):
         for V in range(1, inventory_size + 1):
             cur_item = items[I]
             v_item = items_atr[cur_item][0]
-            cost_item = items_atr[cur_item][1]
             if I == 0:
                 if v_item <= V:
                     dynamic_table[I][V].append(cur_item)
@@ -29,7 +28,10 @@ def dynamic_programming(inventory_size):
                     dynamic_table[I][V] = not_take
 
     for i in dynamic_table:
-        print(i)
+        for j in i:
+            s = " ".join(j)
+            print(f"{s:<15}", end="")
+        print()
 
     inventory = []
     for i in dynamic_table[-1][-1]:
