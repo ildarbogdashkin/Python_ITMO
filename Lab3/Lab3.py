@@ -9,9 +9,9 @@ def click():
     let = [x for x in "QWERTYUIOPASDFGHJKLZXCVBNM"]
     for i in range(3):
         a = []
-        for i in range(2):
+        for _ in range(2):
             a.append(random.choice(dig))
-        for i in range(3):
+        for _ in range(3):
             a.append(random.choice(let))
         random.shuffle(a)
         a = "".join(a)
