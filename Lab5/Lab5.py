@@ -23,7 +23,7 @@ def task3():
         mail = re.findall(r"(?<!\S)\S+@\S+(?!\S)", file)
         date = re.findall(r"(?<!\S)\d+-\d+-\d+(?!\S)", file)
         site = re.findall(r"(?<!\S)http://\S+|https://\S+(?!\S)", file)
-        attr = [ID, Name, mail, date, site]
+        # attr = [ID, Name, mail, date, site]
         df = pandas.DataFrame({
             "ID": ID,
             "Name": Name,
@@ -37,14 +37,14 @@ def dop_task():
     with open("task_add.txt") as file:
         file = file.read()
         date_reg = r"\W\d{2}[-/.]\d{2}[-/.]\d{4}\W|\W\d{4}[-/.]\d{2}[-/.]\d{2}\W" # для аккуратного вывода дат
-        date = re.findall(r"\W\d+[-/.]+\d+[-/.]+\d+\W", file)
+        date = re.findall(date_reg, file)
         files = re.findall(r"\W.+[.]\w+\W", file)
         phone = re.findall(r"\W[+]\d+[-/.()]*\d*[-/.()]*\d*[-/.()]*\d*[-/.()]*\d*[-/.()]*\W", file)
         print(date)
         print(files)
         print(phone)
 
-task1()
-task2()
-task3()
+# task1()
+# task2()
+# task3()
 dop_task()
